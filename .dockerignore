@@ -1,0 +1,34 @@
+# ================================================================
+# فایل‌هایی که وارد ایمیج نمی‌شوند (کوچک‌سازی و امنیت)
+# ================================================================
+node_modules
+.next
+.git
+.tts-venv
+
+# داده‌های محلی کاربر — با volume سوار می‌شوند
+db
+upload
+download
+
+# پوشه‌های جانبی سندباکس — برای اجرای برنامه لازم نیستند
+skills
+examples
+tool-results
+tests
+mini-services
+
+# پیکربندی محلی
+.env
+Caddyfile
+README.md
+
+# لاگ‌ها و زباله‌ها
+*.log
+dev.log
+server.log
+.DS_Store
+
+# خود فایل‌های داکر
+Dockerfile
+docker-compose.yml

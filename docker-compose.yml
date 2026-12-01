@@ -1,0 +1,25 @@
+# ================================================================
+# راه‌اندازی کامل موتور ریلز آماری با یک دستور:
+#     docker compose up -d --build
+# سپس:  http://localhost:3000
+# ---------------------------------------------------------------
+#  - دیتابیس و داده‌ها از پوشه‌ی ./db روی میزبان استفاده می‌کنند.
+#  - موتور صدای فارسی (edge-tts) هنگام ساخت صدا به اینترنت نیاز دارد.
+#  - خروجی‌های ضبط‌شده در مرورگر شما دانلود می‌شوند (سمت کاربر).
+# ================================================================
+services:
+  studio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: amargrafi-studio:latest
+    container_name: amargrafi-studio
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: file:/app/db/custom.db
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes:
+      - ./db:/app/db
+    restart: unless-stopped
