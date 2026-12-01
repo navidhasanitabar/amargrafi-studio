@@ -9,55 +9,55 @@ const config: Config = {
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-  \textend: {
-  \tcolors: {
-  \t\tbackground: 'hsl(var(--background))',
-  \t\tforeground: 'hsl(var(--foreground))',
-  \t\tcard: {
-  \t\t\tDEFAULT: 'hsl(var(--card))',
-  \t\t\tforeground: 'hsl(var(--card-foreground))'
-  \t\t},
-  \t\tpopover: {
-  \t\t\tDEFAULT: 'hsl(var(--popover))',
-  \t\t\tforeground: 'hsl(var(--popover-foreground))'
-  \t\t},
-  \t\tprimary: {
-  \t\t\tDEFAULT: 'hsl(var(--primary))',
-  \t\t\tforeground: 'hsl(var(--primary-foreground))'
-  \t\t},
-  \t\tsecondary: {
-  \t\t\tDEFAULT: 'hsl(var(--secondary))',
-  \t\t\tforeground: 'hsl(var(--secondary-foreground))'
-  \t\t},
-  \t\tmuted: {
-  \t\t\tDEFAULT: 'hsl(var(--muted))',
-  \t\t\tforeground: 'hsl(var(--muted-foreground))'
-  \t\t},
-  \t\taccent: {
-  \t\t\tDEFAULT: 'hsl(var(--accent))',
-  \t\t\tforeground: 'hsl(var(--accent-foreground))'
-  \t\t},
-  \t\tdestructive: {
-  \t\t\tDEFAULT: 'hsl(var(--destructive))',
-  \t\t\tforeground: 'hsl(var(--destructive-foreground))'
-  \t\t},
-  \t\tborder: 'hsl(var(--border))',
-  \t\tinput: 'hsl(var(--input))',
-  \t\tring: 'hsl(var(--ring))',
-  \t\tchart: {
-  \t\t\t'1': 'hsl(var(--chart-1))',
-  \t\t\t'2': 'hsl(var(--chart-2))',
-  \t\t\t'3': 'hsl(var(--chart-3))',
-  \t\t\t'4': 'hsl(var(--chart-4))',
-  \t\t\t'5': 'hsl(var(--chart-5))'
-  \t\t}
-  \t},
-  \tborderRadius: {
-  \t\tlg: 'var(--radius)',
-  \t\tmd: 'calc(var(--radius) - 2px)',
-  \t\tsm: 'calc(var(--radius) - 4px)'
-  \t}
-  }
+  	extend: {
+  		colors: {
+  			background: 'hsl(var(--background))',
+  			foreground: 'hsl(var(--foreground))',
+  			card: {
+  				DEFAULT: 'hsl(var(--card))',
+  				foreground: 'hsl(var(--card-foreground))'
+  			},
+  			popover: {
+  				DEFAULT: 'hsl(var(--popover))',
+  				foreground: 'hsl(var(--popover-foreground))'
+  			},
+  			primary: {
+  				DEFAULT: 'hsl(var(--primary))',
+  				foreground: 'hsl(var(--primary-foreground))'
+  			},
+  			secondary: {
+  				DEFAULT: 'hsl(var(--secondary))',
+  				foreground: 'hsl(var(--secondary-foreground))'
+  			},
+  			muted: {
+  				DEFAULT: 'hsl(var(--muted))',
+  				foreground: 'hsl(var(--muted-foreground))'
+  			},
+  			accent: {
+  				DEFAULT: 'hsl(var(--accent))',
+  				foreground: 'hsl(var(--accent-foreground))'
+  			},
+  			destructive: {
+  				DEFAULT: 'hsl(var(--destructive))',
+  				foreground: 'hsl(var(--destructive-foreground))'
+  			},
+  			border: 'hsl(var(--border))',
+  			input: 'hsl(var(--input))',
+  			ring: 'hsl(var(--ring))',
+  			chart: {
+  				'1': 'hsl(var(--chart-1))',
+  				'2': 'hsl(var(--chart-2))',
+  				'3': 'hsl(var(--chart-3))',
+  				'4': 'hsl(var(--chart-4))',
+  				'5': 'hsl(var(--chart-5))'
+  			}
+  		},
+  		borderRadius: {
+  			lg: 'var(--radius)',
+  			md: 'calc(var(--radius) - 2px)',
+  			sm: 'calc(var(--radius) - 4px)'
+  		}
+  	}
   },
   plugins: [tailwindcssAnimate],
 };
