@@ -30,7 +30,10 @@ RUN python3 -m venv /opt/tts-venv \
 WORKDIR /app
 
 # نصب وابستگی‌ها — لایه‌ی کش‌شونده؛ postinstall اپ، /opt/tts-venv آماده را می‌بیند و رد می‌شود
-COPY package.json bun.lock ./
+# bun.lock به‌صورت فشرده‌ی تکه‌تکه ذخیره شده و اینجا بازسازی می‌شود
+COPY package.json bun.lock.b64.aa bun.lock.b64.ab ./
+RUN cat bun.lock.b64.aa bun.lock.b64.ab | base64 -d | gunzip > bun.lock \
+    && rm bun.lock.b64.aa bun.lock.b64.ab
 COPY scripts ./scripts
 RUN bun install --frozen-lockfile
 
