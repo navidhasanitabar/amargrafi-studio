@@ -1,0 +1,30 @@
+# node
+node_modules/
+.next/
+out/
+
+# env & local
+.env
+.env.*
+*.log
+dev.log
+server.log
+
+# python venv (TTS engine)
+.tts-venv/
+
+# local data
+db/
+upload/
+download/
+
+# sandbox-only stuff
+skills/
+examples/
+tool-results/
+tests/
+mini-services/
+Caddyfile
+
+# os
+.DS_Store
