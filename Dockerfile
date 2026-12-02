@@ -3,7 +3,7 @@
 # اجرا:  docker compose up -d --build   →   http://localhost:3000
 # ==================================================================
 
-# ---------- مرحله ۱: گرفتن باینری bun (برای نصب دقیق با bun.lock) ----------
+# ---------- مرحله ۱: گرفتن باینری bun ----------
 FROM oven/bun:1 AS bun
 
 # ---------- مرحله اصلی ----------
@@ -30,12 +30,9 @@ RUN python3 -m venv /opt/tts-venv \
 WORKDIR /app
 
 # نصب وابستگی‌ها — لایه‌ی کش‌شونده؛ postinstall اپ، /opt/tts-venv آماده را می‌بیند و رد می‌شود
-# bun.lock به‌صورت فشرده‌ی تکه‌تکه ذخیره شده و اینجا بازسازی می‌شود
-COPY package.json bun.lock.b64.aa bun.lock.b64.ab ./
-RUN cat bun.lock.b64.aa bun.lock.b64.ab | base64 -d | gunzip > bun.lock \
-    && rm bun.lock.b64.aa bun.lock.b64.ab
+COPY package.json ./
 COPY scripts ./scripts
-RUN bun install --frozen-lockfile
+RUN bun install
 
 # کد پروژه + فونت‌ها + ساخت
 COPY . .
